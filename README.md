@@ -21,6 +21,17 @@ Things-Kit is a microservice framework for Go designed to bring the productivity
 
 ### Examples
 
+#### Local Examples
+
+This repository includes working examples in the `examples/` directory:
+
+- **examples/test-producer** - Kafka producer example
+  - Complete Kafka producer implementation
+  - Docker Compose setup for local development
+  - Configuration management demonstration
+
+#### External Example Repositories
+
 Check out our complete example projects:
 
 1. **[things-kit-example](https://github.com/things-kit/things-kit-example)** - Basic HTTP server
@@ -73,6 +84,7 @@ All framework-provided modules are organized under `module/`:
 - `module/grpc/` - gRPC server with lifecycle management
 - `module/sqlc/` - Database connection pool with lifecycle management
 - `module/kafka/` - Kafka consumer implementing messaging interfaces
+- `module/kafkaproducer/` - Kafka producer implementing messaging interfaces ⭐
 - `module/messaging/` - Message handling interface abstraction (Handler, Consumer, Producer)
 - `module/viperconfig/` - Configuration management with Viper
 - `module/testing/` - Testing utilities for integration tests
@@ -198,7 +210,9 @@ All framework-provided components are in `module/`:
 
 ### Messaging Abstraction
 - **Interfaces**: `module/messaging` defines `Handler`, `Consumer`, and `Producer` interfaces
-- **Default Implementation**: `module/kafka` provides Kafka consumer implementation
+- **Default Implementations**:
+  - `module/kafka` provides Kafka consumer implementation
+  - `module/kafkaproducer` provides Kafka producer implementation
 - **Your Choice**: You can use RabbitMQ, NATS, AWS SQS, or any message broker
 
 ### Why This Matters

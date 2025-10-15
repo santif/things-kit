@@ -26,10 +26,24 @@ redis:
 
 # Kafka consumer configuration
 kafka:
-  brokers: 
+  brokers:
     - "localhost:9092"
   topic: "events"
   group_id: "things-kit-consumer"
   max_wait: "5s"
   min_bytes: 1
   max_bytes: 10485760  # 10MB
+
+# Kafka producer configuration
+kafka:
+  producer:
+    brokers:
+      - "localhost:9092"
+    max_attempts: 3
+    batch_size: 100
+    batch_timeout: 1s
+    compression: "snappy"       # Options: none, gzip, snappy, lz4, zstd
+    required_acks: -1           # -1 (all), 0 (none), 1 (leader)
+    write_timeout: 10s
+    read_timeout: 10s
+    allow_auto_topic_creation: false
